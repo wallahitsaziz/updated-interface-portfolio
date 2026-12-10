@@ -116,6 +116,6 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 .zoom-stage.anim img{transition:transform .28s cubic-bezier(.2,.7,.2,1)}
 .zoom-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:12px;padding:6px 12px;border-radius:99px;background:#000a;color:#fff;pointer-events:none;transition:opacity .5s;white-space:nowrap}
 .zoom-hint.off{opacity:0}
-.tilt-btn{display:block;margin-top:12px;font:inherit;font-size:12px;color:#17120f;opacity:.75;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
-.tilt-btn[hidden]{display:none}
 .resume-motion.tilting .resume-paper{transition:none}
+
+.lk.hl{color:var(--accent)}
