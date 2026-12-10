@@ -72,6 +72,7 @@ function on(e){if(e.gamma==null||e.beta==null)return;if(!got){got=true;el.classL
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!raf)raf=requestAnimationFrame(loop)}).observe(el);else vis=true;
 addEventListener('deviceorientation',on);
 const needs=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
-if(needs&&btn&&matchMedia('(hover:none)').matches){setTimeout(()=>{if(!got)btn.hidden=false},1200);
- btn.addEventListener('click',()=>{DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){addEventListener('deviceorientation',on);btn.textContent='Move your phone to try it'}else btn.textContent='Motion access was blocked in Safari settings'}).catch(()=>{btn.textContent='Tilt is not available here'})})}
+if(needs){let asking=false;const evs=['touchend','click'];
+ const ask=()=>{if(asking)return;asking=true;DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')addEventListener('deviceorientation',on);if(r==='granted'||r==='denied')evs.forEach(n=>removeEventListener(n,ask))}).catch(()=>{}).then(()=>{asking=false})};
+ evs.forEach(n=>addEventListener(n,ask,{passive:true}))}
 })();
